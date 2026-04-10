@@ -1,0 +1,98 @@
+openapi: 3.0.3
+info:
+  title: Product Service API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+paths:
+  /product:
+    post:
+      summary: Create product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, price]
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+                  nullable: true
+                sale_price:
+                  type: number
+                  format: double
+                  nullable: true
+                price:
+                  type: number
+                  format: double
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateProductResponse'
+  /product/{id}:
+    patch:
+      summary: Patch product
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+                  nullable: true
+                sale_price:
+                  type: number
+                  format: double
+                  nullable: true
+                price:
+                  type: number
+                  format: double
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponse'
+        '404':
+          description: Product not found
+components:
+  schemas:
+    BaseResponse:
+      type: object
+      properties:
+        successful:
+          type: boolean
+        error_code:
+          type: string
+    CreateProductResponse:
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                data1:
+                  type: string
+                  description: Product ID
+                data2:
+                  type: string
+                  description: Creation timestamp in RFC3339 format
